@@ -5,7 +5,7 @@ import re
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urljoin
 import requests
-from PIL import Image
+from PIL import Image, ImageFilter
 from playwright.sync_api import sync_playwright
 
 BOARD_URL = "https://www.centum.org/?idx=c65f8e88d2084f/c65f8e997208a8"
@@ -79,6 +79,16 @@ def parse_date(text: str):
         return None, None
     y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
     return f"{y:04d}-{mo:02d}-{d:02d}", f"{y}년 {mo}월 {d}일"
+
+
+UPSCALE = float(os.environ.get("UPSCALE", "2"))   # 선명하게: 2배 확대
+
+
+def enhance(img: Image.Image) -> Image.Image:
+    """글자가 더 또렷하게 보이도록 2배 확대 + 선명하게 처리"""
+    if UPSCALE > 1:
+        img = img.resize((int(img.width * UPSCALE), int(img.height * UPSCALE)), Image.LANCZOS)
+    return img.filter(ImageFilter.UnsharpMask(radius=2, percent=120, threshold=2))
 
 
 def build_pages_meta(folder_rel: str) -> list:
@@ -231,7 +241,7 @@ def main():
                 out_dir = f"images/{date_key}"
                 os.makedirs(out_dir, exist_ok=True)
                 for p_idx, pg in enumerate(pages, start=1):
-                    pg.save(f"{out_dir}/page{p_idx}.png", format="PNG", optimize=True)
+                    enhance(pg).save(f"{out_dir}/page{p_idx}.png", format="PNG", optimize=True)
 
                 issues_map[date_key] = {
                     "date": date_key,
