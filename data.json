@@ -1,30 +1,56 @@
 {
-  "title": "2026년 12월 13일",
-  "updated_at": "2026-12-13 08:30 KST",
+  "title": "2026년 12월 20일",
+  "updated_at": "2026-12-19 21:26 KST",
   "source_url": "https://www.centum.org/?idx=c65f8e88d2084f/c65f8e997208a8",
   "pages": [
     {
       "id": 1,
       "label": "1. 예배순서",
-      "file": "images/2026-12-13/page1.png"
+      "file": "images/2026-12-20/page1.png"
     },
     {
       "id": 2,
       "label": "2. 교회소식",
-      "file": "images/2026-12-13/page2.png"
+      "file": "images/2026-12-20/page2.png"
     },
     {
       "id": 3,
       "label": "3. 사랑방·예물",
-      "file": "images/2026-12-13/page3.png"
+      "file": "images/2026-12-20/page3.png"
     },
     {
       "id": 4,
       "label": "4. 봉사안내",
-      "file": "images/2026-12-13/page4.png"
+      "file": "images/2026-12-20/page4.png"
     }
   ],
   "issues": [
+    {
+      "date": "2026-12-20",
+      "label": "2026년 12월 20일",
+      "pages": [
+        {
+          "id": 1,
+          "label": "1. 예배순서",
+          "file": "images/2026-12-20/page1.png"
+        },
+        {
+          "id": 2,
+          "label": "2. 교회소식",
+          "file": "images/2026-12-20/page2.png"
+        },
+        {
+          "id": 3,
+          "label": "3. 사랑방·예물",
+          "file": "images/2026-12-20/page3.png"
+        },
+        {
+          "id": 4,
+          "label": "4. 봉사안내",
+          "file": "images/2026-12-20/page4.png"
+        }
+      ]
+    },
     {
       "date": "2026-12-13",
       "label": "2026년 12월 13일",
